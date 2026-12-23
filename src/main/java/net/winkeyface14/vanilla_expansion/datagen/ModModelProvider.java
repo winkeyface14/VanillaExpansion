@@ -203,6 +203,46 @@ public class ModModelProvider extends FabricModelProvider {
         customWoodenSetModelGen(Blocks.STRIPPED_WARPED_HYPHAE, BlockRegHandler.STRIPPED_WARPED_HYPHAE_STAIRS, BlockRegHandler.STRIPPED_WARPED_HYPHAE_SLAB, BlockRegHandler.STRIPPED_WARPED_HYPHAE_FENCE,"",  blockModelGenerators);
 
         customWoodenSetModelGen(Blocks.STRIPPED_POPLAR_WOOD, BlockRegHandler.STRIPPED_POPLAR_WOOD_STAIRS, BlockRegHandler.STRIPPED_POPLAR_WOOD_SLAB, BlockRegHandler.STRIPPED_POPLAR_WOOD_FENCE,"",  blockModelGenerators);
+
+        //Snow Block Set
+        blockModelGenerators.family(Blocks.SNOW)
+                .stairs(BlockRegHandler.SNOW_STAIRS)
+                .slab(BlockRegHandler.SNOW_SLAB)
+                .wall(BlockRegHandler.SNOW_WALL);
+
+        //Smooth Basalt Block Set
+        blockModelGenerators.family(Blocks.SMOOTH_BASALT)
+                .stairs(BlockRegHandler.SMOOTH_BASALT_STAIRS)
+                .slab(BlockRegHandler.SMOOTH_BASALT_SLAB)
+                .wall(BlockRegHandler.SMOOTH_BASALT_WALL);
+
+        //Dirt Block Set
+        blockModelGenerators.family(Blocks.DIRT)
+                .stairs(BlockRegHandler.DIRT_STAIRS)
+                .slab(BlockRegHandler.DIRT_SLAB)
+                .wall(BlockRegHandler.DIRT_WALL);
+
+        //Coarse Dirt Block Set
+        blockModelGenerators.family(Blocks.COARSE_DIRT)
+                .stairs(BlockRegHandler.COARSE_DIRT_STAIRS)
+                .slab(BlockRegHandler.COARSE_DIRT_SLAB)
+                .wall(BlockRegHandler.COARSE_DIRT_WALL);
+
+        //Rooted Block Set
+        blockModelGenerators.family(Blocks.ROOTED_DIRT)
+                .stairs(BlockRegHandler.ROOTED_DIRT_STAIRS)
+                .slab(BlockRegHandler.ROOTED_DIRT_SLAB)
+                .wall(BlockRegHandler.ROOTED_DIRT_WALL);
+
+        //Stone Wall
+        blockModelGenerators.family(Blocks.STONE)
+                .wall(BlockRegHandler.STONE_WALL);
+
+        //Cracked Stone Bricks Set
+        blockModelGenerators.family(Blocks.CRACKED_STONE_BRICKS)
+                .stairs(BlockRegHandler.CRACKED_STONE_BRICKS_STAIRS)
+                .slab(BlockRegHandler.CRACKED_STONE_BRICKS_SLAB)
+                .wall(BlockRegHandler.CRACKED_STONE_BRICKS_WALL);
     }
 
     @Override

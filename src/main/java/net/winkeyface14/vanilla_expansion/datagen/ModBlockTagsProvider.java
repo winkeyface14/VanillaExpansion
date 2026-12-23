@@ -13,6 +13,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.Collection;
 import java.util.concurrent.CompletableFuture;
 
+import static net.minecraft.world.item.Items.CRACKED_STONE_BRICKS;
 import static net.winkeyface14.vanilla_expansion.block.BlockRegHandler.*;
 
 public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
@@ -83,7 +84,17 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
                 TERRACOTTA_STAIRS,
                 TERRACOTTA_SLAB,
-                TERRACOTTA_WALL
+                TERRACOTTA_WALL,
+
+                SMOOTH_BASALT_STAIRS,
+                SMOOTH_BASALT_SLAB,
+                SMOOTH_BASALT_WALL,
+
+                STONE_WALL,
+
+                CRACKED_STONE_BRICKS_STAIRS,
+                CRACKED_STONE_BRICKS_SLAB,
+                CRACKED_STONE_BRICKS_WALL
         );
 
         // Axe Tools
@@ -195,6 +206,24 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 STRIPPED_WARPED_HYPHAE_FENCE
         );
 
+        // Shovel Tools
+        addBlocks(BlockTags.MINEABLE_WITH_SHOVEL,
+                // Wood
+                SNOW_STAIRS,
+                SNOW_SLAB,
+                SNOW_WALL,
+
+                DIRT_STAIRS,
+                DIRT_SLAB,
+                DIRT_WALL,
+                COARSE_DIRT_STAIRS,
+                COARSE_DIRT_SLAB,
+                COARSE_DIRT_WALL,
+                ROOTED_DIRT_STAIRS,
+                ROOTED_DIRT_SLAB,
+                ROOTED_DIRT_WALL
+        );
+
         // --- Misc Block Tags ---
         addBlock(BlockTags.NEEDS_DIAMOND_TOOL, EMPOWERED_NETHERITE_BLOCK);
         addBlock(BlockTags.BEACON_BASE_BLOCKS, EMPOWERED_NETHERITE_BLOCK);
@@ -252,7 +281,19 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
                 FIRED_BRICK_WALL,
 
-                TERRACOTTA_WALL
+                TERRACOTTA_WALL,
+
+                SNOW_WALL,
+
+                SMOOTH_BASALT_WALL,
+
+                DIRT_WALL,
+                COARSE_DIRT_WALL,
+                ROOTED_DIRT_WALL,
+
+                STONE_WALL,
+
+                CRACKED_STONE_BRICKS_WALL
         );
 
         // Stairs
@@ -298,7 +339,17 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 STRIPPED_CHERRY_WOOD_STAIRS,
                 STRIPPED_PALE_OAK_WOOD_STAIRS,
                 STRIPPED_CRIMSON_HYPHAE_STAIRS,
-                STRIPPED_WARPED_HYPHAE_STAIRS
+                STRIPPED_WARPED_HYPHAE_STAIRS,
+
+                SNOW_STAIRS,
+
+                SMOOTH_BASALT_STAIRS,
+
+                DIRT_STAIRS,
+                COARSE_DIRT_STAIRS,
+                ROOTED_DIRT_STAIRS,
+
+                CRACKED_STONE_BRICKS_STAIRS
         );
 
         // Slabs
@@ -339,7 +390,17 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 STRIPPED_CHERRY_WOOD_SLAB,
                 STRIPPED_PALE_OAK_WOOD_SLAB,
                 STRIPPED_CRIMSON_HYPHAE_SLAB,
-                STRIPPED_WARPED_HYPHAE_SLAB
+                STRIPPED_WARPED_HYPHAE_SLAB,
+
+                SNOW_SLAB,
+
+                SMOOTH_BASALT_SLAB,
+
+                DIRT_SLAB,
+                COARSE_DIRT_SLAB,
+                ROOTED_DIRT_SLAB,
+
+                CRACKED_STONE_BRICKS_SLAB
         );
 
         // --- Custom Tool Tags ---
@@ -386,6 +447,9 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
         tag(TagRegHandler.Blocks.INCORRECT_FOR_QUARTZ_TOOL)
                 .addOptionalTag(BlockTags.NEEDS_DIAMOND_TOOL);
+
+        tag(TagRegHandler.Blocks.INCORRECT_FOR_EMPOWERED_NETHERITE_TOOL)
+                .addOptionalTag(BlockTags.INCORRECT_FOR_NETHERITE_TOOL);
 
         tag(TagRegHandler.Blocks.NEEDS_EMPOWERED_NETHERITE_TOOL)
                 .addOptionalTag(BlockTags.NEEDS_DIAMOND_TOOL);

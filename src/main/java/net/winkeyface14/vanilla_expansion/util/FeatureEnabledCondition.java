@@ -5,8 +5,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -29,7 +29,7 @@ public record FeatureEnabledCondition(String featureName) implements ResourceCon
     }
 
     @Override
-    public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfo) {
+    public boolean test(HolderGetter.@Nullable Provider registryInfo) {
         return switch (featureName) {
             case "bundled_sticks" -> enableBundledSticks;
             case "pile_of_paper" -> enablePileOfPaper;
@@ -100,8 +100,16 @@ public record FeatureEnabledCondition(String featureName) implements ResourceCon
             case "add_wool_block_set" -> enableAddWoolBlockSet;
             case "add_concrete_block_set" -> enableAddConcreteBlockSet;
             case "add_wood_block_set" -> enableAddWoodBlockSet;
+            case "add_snow_block_set" -> enableAddSnowBlockSet;
+            case "add_smooth_basalt_block_set" -> enableAddSmoothBasaltBlockSet;
+            case "add_dirt_block_set" -> enableAddDirtBlockSet;
+            case "add_coarse_dirt_block_set" -> enableAddCoarseDirtBlockSet;
+            case "add_rooted_dirt_block_set" -> enableAddRootedDirtBlockSet;
+            case "add_stone_wall" -> enableAddStoneWall;
+            case "add_cracked_stone_bricks_block_set" -> enableAddCrackedStoneBricksBlockSet;
 
             case "add_wood_stonecutter_recipe" -> enableWoodStonecutterRecipe;
+            case "add_moss_carpet_to_block_recipe" -> enableMossCarpetToBlockRecipe;
             default -> true;
         };
     }

@@ -1,5 +1,27 @@
 # The Vanilla Expansion Changelog
 
+## 0.4.0-beta-26.4.x-fabric
+**Added**
+
+Blocks:
+- Snow Stairs, Slabs, and Wall
+- Smooth Basalt Stairs, Slabs, and Wall
+- Dirt Stairs, Slab, and Wall
+- Coarse Dirt Stairs, Slab, and Wall
+- Rooted Dirt Stairs, Slab, and Wall
+- Cracked Stone Bricks Stairs, Slab, and Wall
+- Stone Wall
+
+Recipes:
+- Moss Carpet to Moss Blocks
+
+**Other Changes**
+- Updated to Minecraft 26.4.x
+  - Should work for any minor releases of 26.4
+  - Due to changes from 26.3 to 26.4, there's a very small chance of me backporting features released on this version of the mod.
+- Updated description for Wool and Concrete Wall toggle in config screen
+- Bumped minimum Fabric Loader version
+
 ## 0.3.1-beta-26.3-fabric
 **Added**
 
@@ -28,7 +50,7 @@ Blocks:
 Recipes:
 - Stonecutter Recipes for Wooden Planks Slabs and Stairs
 
-Other Changes:
+**Other Changes**
 - Cleaned up a lot of the code for easier future additions
 
 

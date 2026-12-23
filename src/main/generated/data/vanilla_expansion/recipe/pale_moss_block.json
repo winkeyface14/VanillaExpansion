@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "vanillaexpansion:feature_enabled",
+      "feature": "add_moss_carpet_to_block_recipe"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "x": "minecraft:pale_moss_carpet"
+  },
+  "pattern": [
+    "xxx"
+  ],
+  "result": {
+    "count": 2,
+    "id": "minecraft:pale_moss_block"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "vanillaexpansion:feature_enabled",
+      "feature": "add_moss_carpet_to_block_recipe"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pale_moss_carpet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:pale_moss_carpet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanilla_expansion:pale_moss_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pale_moss_carpet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanilla_expansion:pale_moss_block"
+    ]
+  }
+}

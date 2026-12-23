@@ -151,9 +151,17 @@ public class ConfigHandler extends MidnightConfig {
     @Entry(category = BLOCKS) public static boolean enableAddWoolBlockSet = true;
     @Entry(category = BLOCKS) public static boolean enableAddConcreteBlockSet = true;
     @Entry(category = BLOCKS) public static boolean enableAddWoodBlockSet = true;
+    @Entry(category = BLOCKS) public static boolean enableAddSnowBlockSet = true;
+    @Entry(category = BLOCKS) public static boolean enableAddSmoothBasaltBlockSet = true;
+    @Entry(category = BLOCKS) public static boolean enableAddDirtBlockSet = true;
+    @Entry(category = BLOCKS) public static boolean enableAddCoarseDirtBlockSet = true;
+    @Entry(category = BLOCKS) public static boolean enableAddRootedDirtBlockSet = true;
+    @Entry(category = BLOCKS) public static boolean enableAddStoneWall = true;
+    @Entry(category = BLOCKS) public static boolean enableAddCrackedStoneBricksBlockSet = true;
 
     //@Comment(category = RECIPES, centered = true) public static Comment headsRecipeSectionComment;
     @Entry(category = RECIPES) public static boolean enableWoodStonecutterRecipe = true;
+    @Entry(category = RECIPES) public static boolean enableMossCarpetToBlockRecipe = true;
 
     public static boolean isVanillaHeadsEnabled(boolean enableVanillaHeads, boolean enableToolSet) {
         return enableBaseTemplate && enableToolSet && enableVanillaHeads;

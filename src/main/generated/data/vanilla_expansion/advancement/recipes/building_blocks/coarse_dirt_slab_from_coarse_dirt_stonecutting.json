@@ -1,0 +1,38 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "vanillaexpansion:feature_enabled",
+      "feature": "add_coarse_dirt_block_set"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_coarse_dirt": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:coarse_dirt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "vanilla_expansion:coarse_dirt_slab_from_coarse_dirt_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_coarse_dirt"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "vanilla_expansion:coarse_dirt_slab_from_coarse_dirt_stonecutting"
+    ]
+  }
+}

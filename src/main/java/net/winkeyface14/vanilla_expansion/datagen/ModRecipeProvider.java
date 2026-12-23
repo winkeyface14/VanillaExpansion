@@ -15,7 +15,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.ColorCollection;
 import net.winkeyface14.vanilla_expansion.block.BlockRegHandler;
 import net.winkeyface14.vanilla_expansion.item.ItemRegHandler;
 import net.winkeyface14.vanilla_expansion.util.FeatureEnabledCondition;
@@ -24,8 +23,6 @@ import org.jspecify.annotations.NonNull;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-import static net.minecraft.data.recipes.RecipeProvider.getHasName;
-import static net.minecraft.data.recipes.RecipeProvider.getItemName;
 import static net.minecraft.world.item.Items.*;
 import static net.winkeyface14.vanilla_expansion.block.BlockRegHandler.*;
 import static net.winkeyface14.vanilla_expansion.item.ItemRegHandler.*;
@@ -108,6 +105,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 RecipeOutput addConcreteBlockSetOutput = withConditions(output, new FeatureEnabledCondition("add_concrete_block_set"));
                 RecipeOutput addWoodBlockSetOutput = withConditions(output, new FeatureEnabledCondition("add_wood_block_set"));
                 RecipeOutput addWoodStonecutterRecipe = withConditions(output, new FeatureEnabledCondition("add_wood_stonecutter_recipe"));
+                RecipeOutput addSnowBlockSetOutput = withConditions(output, new FeatureEnabledCondition("add_snow_block_set"));
+                RecipeOutput addSmoothBasaltBlockSetOutput = withConditions(output, new FeatureEnabledCondition("add_smooth_basalt_block_set"));
+                RecipeOutput addDirtBlockSetOutput = withConditions(output, new FeatureEnabledCondition("add_dirt_block_set"));
+                RecipeOutput addCoarseDirtBlockSetOutput = withConditions(output, new FeatureEnabledCondition("add_coarse_dirt_block_set"));
+                RecipeOutput addRootedDirtBlockSetOutput = withConditions(output, new FeatureEnabledCondition("add_rooted_dirt_block_set"));
+                RecipeOutput addStoneWallOutput = withConditions(output, new FeatureEnabledCondition("add_stone_wall"));
+                RecipeOutput addCrackedStoneBricksBlockSetOutput = withConditions(output, new FeatureEnabledCondition("add_cracked_stone_bricks_block_set"));
+
+                //Vanilla Recipe+
+                RecipeOutput mossCarpetToBlockOutput = withConditions(output, new FeatureEnabledCondition("add_moss_carpet_to_block_recipe"));
 
                 List<ItemLike> REINFORCED_LEATHER_BLASTABLE = List.of(RAW_REINFORCED_LEATHER);
                 List<ItemLike> BRICK_SMELTABLE = List.of(BRICK);
@@ -135,10 +142,10 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .requires(CHARCOAL_CHUNK, 8)
                         .unlockedBy(getHasName(CHARCOAL_CHUNK), has(CHARCOAL_CHUNK))
                         .group("charcoal")
-                        .save(charcoalChunkOutput,"charcoal_from_chunk");
+                        .save(charcoalChunkOutput, "charcoal_from_chunk");
 
                 //Reinforced Leather
-                this.shaped(RecipeCategory.MISC, RAW_REINFORCED_LEATHER,4)
+                this.shaped(RecipeCategory.MISC, RAW_REINFORCED_LEATHER, 4)
                         .pattern("xyx")
                         .pattern("yzy")
                         .pattern("xyx")
@@ -173,7 +180,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 CustomNineBlockStorageRecipes(CHORUS_FRUIT, BARREL_OF_CHORUS_BLOCK.asItem(), compactCropBlocksOutput, RecipeCategory.BUILDING_BLOCKS, RecipeCategory.FOOD);
 
                 //Quartz
-                Custom2x2StorageRecipes(QUARTZ_SHARD,QUARTZ, quartzShardOutput, RecipeCategory.MISC, RecipeCategory.MISC);
+                Custom2x2StorageRecipes(QUARTZ_SHARD, QUARTZ, quartzShardOutput, RecipeCategory.MISC, RecipeCategory.MISC);
 
                 registerBlockSetRecipes(
                         Blocks.QUARTZ_BLOCK.asItem(),
@@ -374,6 +381,69 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         null,
                         addTerracottaBlockSetOutput);
 
+                //Snow Block
+                registerBlockSetRecipes(
+                        SNOW_BLOCK,
+                        SNOW_SLAB.asItem(),
+                        SNOW_STAIRS.asItem(),
+                        SNOW_WALL.asItem(),
+                        null,
+                        addSnowBlockSetOutput);
+
+                //Smooth Basalt
+                registerBlockSetRecipes(
+                        SMOOTH_BASALT,
+                        SMOOTH_BASALT_SLAB.asItem(),
+                        SMOOTH_BASALT_STAIRS.asItem(),
+                        SMOOTH_BASALT_WALL.asItem(),
+                        null,
+                        addSmoothBasaltBlockSetOutput);
+
+                //Dirt
+                registerBlockSetRecipes(
+                        DIRT,
+                        DIRT_SLAB.asItem(),
+                        DIRT_STAIRS.asItem(),
+                        DIRT_WALL.asItem(),
+                        null,
+                        addDirtBlockSetOutput);
+
+                //Coarse Dirt
+                registerBlockSetRecipes(
+                        COARSE_DIRT,
+                        COARSE_DIRT_SLAB.asItem(),
+                        COARSE_DIRT_STAIRS.asItem(),
+                        COARSE_DIRT_WALL.asItem(),
+                        null,
+                        addCoarseDirtBlockSetOutput);
+
+                //Rooted Dirt
+                registerBlockSetRecipes(
+                        ROOTED_DIRT,
+                        ROOTED_DIRT_SLAB.asItem(),
+                        ROOTED_DIRT_STAIRS.asItem(),
+                        ROOTED_DIRT_WALL.asItem(),
+                        null,
+                        addRootedDirtBlockSetOutput);
+
+                //Stone Wall
+                registerBlockSetRecipes(
+                        STONE,
+                        null,
+                        null,
+                        STONE_WALL.asItem(),
+                        null,
+                        addStoneWallOutput);
+
+                //Cracked Stone Bricks
+                registerBlockSetRecipes(
+                        CRACKED_STONE_BRICKS,
+                        CRACKED_STONE_BRICKS_SLAB.asItem(),
+                        CRACKED_STONE_BRICKS_STAIRS.asItem(),
+                        CRACKED_STONE_BRICKS_WALL.asItem(),
+                        null,
+                        addCrackedStoneBricksBlockSetOutput);
+
                 //Dyed Blocks Set
                 registerDyedTerracottaSetRecipes(addTerracottaBlockSetOutput);
                 registerDyedWoolSetRecipes(addWoolBlockSetOutput);
@@ -462,7 +532,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .group("empowered_netherite")
                         .unlockedBy(getHasName(EMPOWERED_NETHERITE_SCRAP), has(EMPOWERED_NETHERITE_SCRAP))
                         .save(empoweredNetheriteOutput, "empowered_netherite_ingot_from_scrap");
-                this.shaped(RecipeCategory.MISC, EMPOWERED_NETHERITE_SCRAP,4)
+                this.shaped(RecipeCategory.MISC, EMPOWERED_NETHERITE_SCRAP, 4)
                         .pattern("xyx")
                         .pattern("yxy")
                         .pattern("xyx")
@@ -470,8 +540,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .define('y', NETHERITE_SCRAP)
                         .unlockedBy(getHasName(NETHERITE_SCRAP), has(NETHERITE_SCRAP))
                         .save(empoweredNetheriteOutput);
-                this.nineBlockStorageRecipes(RecipeCategory.MISC, EMPOWERED_NETHERITE, RecipeCategory.DECORATIONS, EMPOWERED_NETHERITE_BLOCK,"empowered_netherite_block","empowered_netherite_block","empowered_netherite_ingot","empowered_netherite_ingot");
-                CustomNineBlockStorageRecipes(EMPOWERED_NETHERITE,EMPOWERED_NETHERITE_BLOCK.asItem(), empoweredNetheriteOutput, RecipeCategory.BUILDING_BLOCKS, RecipeCategory.MISC);
+                this.nineBlockStorageRecipes(RecipeCategory.MISC, EMPOWERED_NETHERITE, RecipeCategory.DECORATIONS, EMPOWERED_NETHERITE_BLOCK, "empowered_netherite_block", "empowered_netherite_block", "empowered_netherite_ingot", "empowered_netherite_ingot");
+                CustomNineBlockStorageRecipes(EMPOWERED_NETHERITE, EMPOWERED_NETHERITE_BLOCK.asItem(), empoweredNetheriteOutput, RecipeCategory.BUILDING_BLOCKS, RecipeCategory.MISC);
 
                 //Diamond
                 CustomNineBlockStorageRecipes(DIAMOND, DIAMOND_SHARD, diamondShardOutput, RecipeCategory.MISC, RecipeCategory.MISC);
@@ -519,13 +589,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .save(baseTemplateOutput);
 
                 //Tool and Weapon Heads
-                registerToolHeadsRecipe(ironHeadsOutput, IRON_INGOT, IRON_SWORD_BLADE,IRON_SPEAR_TIP, IRON_PICKAXE_HEAD, IRON_AXE_HEAD, IRON_SHOVEL_HEAD, IRON_HOE_HEAD);
-                registerToolHeadsRecipe(copperHeadsOutput, COPPER_INGOT, COPPER_SWORD_BLADE,COPPER_SPEAR_TIP, COPPER_PICKAXE_HEAD, COPPER_AXE_HEAD, COPPER_SHOVEL_HEAD, COPPER_HOE_HEAD);
-                registerToolHeadsRecipe(goldenHeadsOutput, GOLD_INGOT, GOLD_SWORD_BLADE,GOLD_SPEAR_TIP, GOLD_PICKAXE_HEAD, GOLD_AXE_HEAD, GOLD_SHOVEL_HEAD, GOLD_HOE_HEAD);
-                registerToolHeadsRecipe(diamondHeadsOutput, DIAMOND, DIAMOND_SWORD_BLADE,DIAMOND_SPEAR_TIP, DIAMOND_PICKAXE_HEAD, DIAMOND_AXE_HEAD, DIAMOND_SHOVEL_HEAD, DIAMOND_HOE_HEAD);
-                registerToolHeadsRecipe(emeraldHeadsOutput, EMERALD, EMERALD_SWORD_BLADE,EMERALD_SPEAR_TIP, EMERALD_PICKAXE_HEAD, EMERALD_AXE_HEAD, EMERALD_SHOVEL_HEAD, EMERALD_HOE_HEAD);
-                registerToolHeadsRecipe(redstoneHeadsOutput, REDSTONE_BLOCK, REDSTONE_SWORD_BLADE,REDSTONE_SPEAR_TIP, REDSTONE_PICKAXE_HEAD, REDSTONE_AXE_HEAD, REDSTONE_SHOVEL_HEAD, REDSTONE_HOE_HEAD);
-                registerToolHeadsRecipe(lapisHeadsOutput, LAPIS_LAZULI, LAPIS_LAZULI_SWORD_BLADE,LAPIS_LAZULI_SPEAR_TIP, LAPIS_LAZULI_PICKAXE_HEAD, LAPIS_LAZULI_AXE_HEAD, LAPIS_LAZULI_SHOVEL_HEAD, LAPIS_LAZULI_HOE_HEAD);
+                registerToolHeadsRecipe(ironHeadsOutput, IRON_INGOT, IRON_SWORD_BLADE, IRON_SPEAR_TIP, IRON_PICKAXE_HEAD, IRON_AXE_HEAD, IRON_SHOVEL_HEAD, IRON_HOE_HEAD);
+                registerToolHeadsRecipe(copperHeadsOutput, COPPER_INGOT, COPPER_SWORD_BLADE, COPPER_SPEAR_TIP, COPPER_PICKAXE_HEAD, COPPER_AXE_HEAD, COPPER_SHOVEL_HEAD, COPPER_HOE_HEAD);
+                registerToolHeadsRecipe(goldenHeadsOutput, GOLD_INGOT, GOLD_SWORD_BLADE, GOLD_SPEAR_TIP, GOLD_PICKAXE_HEAD, GOLD_AXE_HEAD, GOLD_SHOVEL_HEAD, GOLD_HOE_HEAD);
+                registerToolHeadsRecipe(diamondHeadsOutput, DIAMOND, DIAMOND_SWORD_BLADE, DIAMOND_SPEAR_TIP, DIAMOND_PICKAXE_HEAD, DIAMOND_AXE_HEAD, DIAMOND_SHOVEL_HEAD, DIAMOND_HOE_HEAD);
+                registerToolHeadsRecipe(emeraldHeadsOutput, EMERALD, EMERALD_SWORD_BLADE, EMERALD_SPEAR_TIP, EMERALD_PICKAXE_HEAD, EMERALD_AXE_HEAD, EMERALD_SHOVEL_HEAD, EMERALD_HOE_HEAD);
+                registerToolHeadsRecipe(redstoneHeadsOutput, REDSTONE_BLOCK, REDSTONE_SWORD_BLADE, REDSTONE_SPEAR_TIP, REDSTONE_PICKAXE_HEAD, REDSTONE_AXE_HEAD, REDSTONE_SHOVEL_HEAD, REDSTONE_HOE_HEAD);
+                registerToolHeadsRecipe(lapisHeadsOutput, LAPIS_LAZULI, LAPIS_LAZULI_SWORD_BLADE, LAPIS_LAZULI_SPEAR_TIP, LAPIS_LAZULI_PICKAXE_HEAD, LAPIS_LAZULI_AXE_HEAD, LAPIS_LAZULI_SHOVEL_HEAD, LAPIS_LAZULI_HOE_HEAD);
                 registerToolHeadsRecipe(quartzHeadsOutput, QUARTZ, QUARTZ_SWORD_BLADE, QUARTZ_SPEAR_TIP, QUARTZ_PICKAXE_HEAD, QUARTZ_AXE_HEAD, QUARTZ_SHOVEL_HEAD, QUARTZ_HOE_HEAD);
                 registerToolHeadsRecipe(smokedQuartzHeadsOutput, SMOKED_QUARTZ, SMOKED_QUARTZ_SWORD_BLADE, SMOKED_QUARTZ_SPEAR_TIP, SMOKED_QUARTZ_PICKAXE_HEAD, SMOKED_QUARTZ_AXE_HEAD, SMOKED_QUARTZ_SHOVEL_HEAD, SMOKED_QUARTZ_HOE_HEAD);
                 registerToolHeadsRecipe(burntQuartzHeadsOutput, BURNT_QUARTZ, BURNT_QUARTZ_SWORD_BLADE, BURNT_QUARTZ_SPEAR_TIP, BURNT_QUARTZ_PICKAXE_HEAD, BURNT_QUARTZ_AXE_HEAD, BURNT_QUARTZ_SHOVEL_HEAD, BURNT_QUARTZ_HOE_HEAD);
@@ -606,80 +676,95 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         STONE_SWORD_BLADE, STONE_SWORD,
                         STONE_SPEAR_TIP, STONE_SPEAR,
                         STONE_PICKAXE_HEAD, STONE_PICKAXE,
-                        STONE_AXE_HEAD,STONE_AXE,
+                        STONE_AXE_HEAD, STONE_AXE,
                         STONE_SHOVEL_HEAD, STONE_SHOVEL,
                         STONE_HOE_HEAD, STONE_HOE);
                 registerCustomToolSetUpgrade(ironHeadsOutput,
                         IRON_SWORD_BLADE, IRON_SWORD,
                         IRON_SPEAR_TIP, IRON_SPEAR,
                         IRON_PICKAXE_HEAD, IRON_PICKAXE,
-                        IRON_AXE_HEAD,IRON_AXE,
+                        IRON_AXE_HEAD, IRON_AXE,
                         IRON_SHOVEL_HEAD, IRON_SHOVEL,
                         IRON_HOE_HEAD, IRON_HOE);
                 registerCustomToolSetUpgrade(copperHeadsOutput,
                         COPPER_SWORD_BLADE, COPPER_SWORD,
                         COPPER_SPEAR_TIP, COPPER_SPEAR,
                         COPPER_PICKAXE_HEAD, COPPER_PICKAXE,
-                        COPPER_AXE_HEAD,COPPER_AXE,
+                        COPPER_AXE_HEAD, COPPER_AXE,
                         COPPER_SHOVEL_HEAD, COPPER_SHOVEL,
                         COPPER_HOE_HEAD, COPPER_HOE);
                 registerCustomToolSetUpgrade(goldenHeadsOutput,
                         GOLD_SWORD_BLADE, GOLDEN_SWORD,
                         GOLD_SPEAR_TIP, GOLDEN_SPEAR,
                         GOLD_PICKAXE_HEAD, GOLDEN_PICKAXE,
-                        GOLD_AXE_HEAD,GOLDEN_AXE,
+                        GOLD_AXE_HEAD, GOLDEN_AXE,
                         GOLD_SHOVEL_HEAD, GOLDEN_SHOVEL,
                         GOLD_HOE_HEAD, GOLDEN_HOE);
                 registerCustomToolSetUpgrade(diamondHeadsOutput,
                         DIAMOND_SWORD_BLADE, DIAMOND_SWORD,
                         DIAMOND_SPEAR_TIP, DIAMOND_SPEAR,
                         DIAMOND_PICKAXE_HEAD, DIAMOND_PICKAXE,
-                        DIAMOND_AXE_HEAD,DIAMOND_AXE,
+                        DIAMOND_AXE_HEAD, DIAMOND_AXE,
                         DIAMOND_SHOVEL_HEAD, DIAMOND_SHOVEL,
                         DIAMOND_HOE_HEAD, DIAMOND_HOE);
                 registerCustomToolSetUpgrade(emeraldToolsOutput,
                         EMERALD_SWORD_BLADE, EMERALD_SWORD,
                         EMERALD_SPEAR_TIP, EMERALD_SPEAR,
                         EMERALD_PICKAXE_HEAD, EMERALD_PICKAXE,
-                        EMERALD_AXE_HEAD,EMERALD_AXE,
+                        EMERALD_AXE_HEAD, EMERALD_AXE,
                         EMERALD_SHOVEL_HEAD, EMERALD_SHOVEL,
                         EMERALD_HOE_HEAD, EMERALD_HOE);
                 registerCustomToolSetUpgrade(redstoneHeadsOutput,
                         REDSTONE_SWORD_BLADE, REDSTONE_SWORD,
                         REDSTONE_SPEAR_TIP, REDSTONE_SPEAR,
                         REDSTONE_PICKAXE_HEAD, REDSTONE_PICKAXE,
-                        REDSTONE_AXE_HEAD,REDSTONE_AXE,
+                        REDSTONE_AXE_HEAD, REDSTONE_AXE,
                         REDSTONE_SHOVEL_HEAD, REDSTONE_SHOVEL,
                         REDSTONE_HOE_HEAD, REDSTONE_HOE);
                 registerCustomToolSetUpgrade(lapisHeadsOutput,
                         LAPIS_LAZULI_SWORD_BLADE, LAPIS_LAZULI_SWORD,
                         LAPIS_LAZULI_SPEAR_TIP, LAPIS_LAZULI_SPEAR,
                         LAPIS_LAZULI_PICKAXE_HEAD, LAPIS_LAZULI_PICKAXE,
-                        LAPIS_LAZULI_AXE_HEAD,LAPIS_LAZULI_AXE,
+                        LAPIS_LAZULI_AXE_HEAD, LAPIS_LAZULI_AXE,
                         LAPIS_LAZULI_SHOVEL_HEAD, LAPIS_LAZULI_SHOVEL,
                         LAPIS_LAZULI_HOE_HEAD, LAPIS_LAZULI_HOE);
                 registerCustomToolSetUpgrade(quartzHeadsOutput,
                         QUARTZ_SWORD_BLADE, QUARTZ_SWORD,
                         QUARTZ_SPEAR_TIP, QUARTZ_SPEAR,
                         QUARTZ_PICKAXE_HEAD, QUARTZ_PICKAXE,
-                        QUARTZ_AXE_HEAD,QUARTZ_AXE,
+                        QUARTZ_AXE_HEAD, QUARTZ_AXE,
                         QUARTZ_SHOVEL_HEAD, QUARTZ_SHOVEL,
                         QUARTZ_HOE_HEAD, QUARTZ_HOE);
                 registerCustomToolSetUpgrade(smokedQuartzHeadsOutput,
                         SMOKED_QUARTZ_SWORD_BLADE, SMOKED_QUARTZ_SWORD,
                         SMOKED_QUARTZ_SPEAR_TIP, SMOKED_QUARTZ_SPEAR,
                         SMOKED_QUARTZ_PICKAXE_HEAD, SMOKED_QUARTZ_PICKAXE,
-                        SMOKED_QUARTZ_AXE_HEAD,SMOKED_QUARTZ_AXE,
+                        SMOKED_QUARTZ_AXE_HEAD, SMOKED_QUARTZ_AXE,
                         SMOKED_QUARTZ_SHOVEL_HEAD, SMOKED_QUARTZ_SHOVEL,
                         SMOKED_QUARTZ_HOE_HEAD, SMOKED_QUARTZ_HOE);
                 registerCustomToolSetUpgrade(burntQuartzHeadsOutput,
                         BURNT_QUARTZ_SWORD_BLADE, BURNT_QUARTZ_SWORD,
                         BURNT_QUARTZ_SPEAR_TIP, BURNT_QUARTZ_SPEAR,
                         BURNT_QUARTZ_PICKAXE_HEAD, BURNT_QUARTZ_PICKAXE,
-                        BURNT_QUARTZ_AXE_HEAD,BURNT_QUARTZ_AXE,
+                        BURNT_QUARTZ_AXE_HEAD, BURNT_QUARTZ_AXE,
                         BURNT_QUARTZ_SHOVEL_HEAD, BURNT_QUARTZ_SHOVEL,
                         BURNT_QUARTZ_HOE_HEAD, BURNT_QUARTZ_HOE);
-            }
+
+            //Vanilla Recipe Additions
+            // Moss Carpet to Block Recipes
+            this.shaped(RecipeCategory.MISC, MOSS_BLOCK, 2)
+                .pattern("xxx")
+                .define('x', MOSS_CARPET)
+                .unlockedBy(getHasName(MOSS_CARPET), has(MOSS_CARPET))
+                .save(mossCarpetToBlockOutput);
+
+            // Pale Moss Carpet to Block Recipes
+            this.shaped(RecipeCategory.MISC, PALE_MOSS_BLOCK, 2)
+                .pattern("xxx")
+                .define('x', PALE_MOSS_CARPET)
+                .unlockedBy(getHasName(PALE_MOSS_CARPET), has(PALE_MOSS_CARPET))
+                .save(mossCarpetToBlockOutput);
+        }
 
 
 

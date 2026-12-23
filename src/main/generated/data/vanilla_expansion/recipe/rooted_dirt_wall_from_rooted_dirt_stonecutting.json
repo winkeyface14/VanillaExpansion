@@ -1,0 +1,13 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "vanillaexpansion:feature_enabled",
+      "feature": "add_rooted_dirt_block_set"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:rooted_dirt",
+  "result": {
+    "id": "vanilla_expansion:rooted_dirt_wall"
+  }
+}

@@ -262,6 +262,32 @@
   "block.vanilla_expansion.stripped_warped_hyphae_slab": "Stripped Warped Hyphae Slab",
   "block.vanilla_expansion.stripped_warped_hyphae_fence": "Stripped Warped Hyphae Fence",
 
+  "block.vanilla_expansion.snow_stairs": "Snow Stairs",
+  "block.vanilla_expansion.snow_slab": "Snow Slab",
+  "block.vanilla_expansion.snow_wall": "Snow Wall",
+
+  "block.vanilla_expansion.smooth_basalt_stairs": "Smooth Basalt Stairs",
+  "block.vanilla_expansion.smooth_basalt_slab": "Smooth Basalt Slab",
+  "block.vanilla_expansion.smooth_basalt_wall": "Smooth Basalt Wall",
+
+  "block.vanilla_expansion.dirt_stairs": "Dirt Stairs",
+  "block.vanilla_expansion.dirt_slab": "Dirt Slab",
+  "block.vanilla_expansion.dirt_wall": "Dirt Wall",
+
+  "block.vanilla_expansion.coarse_dirt_stairs": "Coarse Dirt Stairs",
+  "block.vanilla_expansion.coarse_dirt_slab": "Coarse Dirt Slab",
+  "block.vanilla_expansion.coarse_dirt_wall": "Coarse Dirt Wall",
+
+  "block.vanilla_expansion.rooted_dirt_stairs": "Rooted Dirt Stairs",
+  "block.vanilla_expansion.rooted_dirt_slab": "Rooted Dirt Slab",
+  "block.vanilla_expansion.rooted_dirt_wall": "Rooted Dirt Wall",
+
+  "block.vanilla_expansion.stone_wall": "Stone Wall",
+
+  "block.vanilla_expansion.cracked_stone_brick_stairs": "Cracked Stone Brick Stairs",
+  "block.vanilla_expansion.cracked_stone_brick_slab": "Cracked Stone Brick Slab",
+  "block.vanilla_expansion.cracked_stone_brick_wall": "Cracked Stone Brick Wall",
+
   "item.vanilla_expansion.coal_chunk": "Coal Chunk",
   "item.vanilla_expansion.charcoal_chunk": "Charcoal Chunk",
 
@@ -535,16 +561,33 @@
   "vanilla_expansion.midnightconfig.enableAddTerracottaBlockSet": "Terracotta",
   "vanilla_expansion.midnightconfig.enableAddTerracottaBlockSet.label.tooltip": "Adds stairs, slabs, and wall",
   "vanilla_expansion.midnightconfig.enableAddWoolBlockSet": "Wool",
-  "vanilla_expansion.midnightconfig.enableAddWoolBlockSet.label.tooltip": "Adds stairs, slabs, and wall",
+  "vanilla_expansion.midnightconfig.enableAddWoolBlockSet.label.tooltip": "Adds walls",
   "vanilla_expansion.midnightconfig.enableAddConcreteBlockSet": "Concrete",
-  "vanilla_expansion.midnightconfig.enableAddConcreteBlockSet.label.tooltip": "Adds stairs, slabs, and wall",
+  "vanilla_expansion.midnightconfig.enableAddConcreteBlockSet.label.tooltip": "Adds walls",
   "vanilla_expansion.midnightconfig.enableAddWoodBlockSet": "Wood and Stripped Wood",
   "vanilla_expansion.midnightconfig.enableAddWoodBlockSet.label.tooltip": "Adds stairs, slabs, and fence",
+
+  "vanilla_expansion.midnightconfig.enableAddSnowBlockSet": "Snow Block",
+  "vanilla_expansion.midnightconfig.enableAddSnowBlockSet.label.tooltip": "Adds stairs, slabs, and wall",
+  "vanilla_expansion.midnightconfig.enableAddSmoothBasaltBlockSet": "Smooth Basalt",
+  "vanilla_expansion.midnightconfig.enableAddSmoothBasaltBlockSet.label.tooltip": "Adds stairs, slabs, and wall",
+
+  "vanilla_expansion.midnightconfig.enableAddDirtBlockSet": "Dirt",
+  "vanilla_expansion.midnightconfig.enableAddDirtBlockSet.label.tooltip": "Adds stairs, slabs, and wall",
+  "vanilla_expansion.midnightconfig.enableAddCoarseDirtBlockSet": "Coarse Dirt",
+  "vanilla_expansion.midnightconfig.enableAddCoarseDirtBlockSet.label.tooltip": "Adds stairs, slabs, and wall",
+  "vanilla_expansion.midnightconfig.enableAddRootedDirtBlockSet": "Rooted Dirt",
+  "vanilla_expansion.midnightconfig.enableAddRootedDirtBlockSet.label.tooltip": "Adds stairs, slabs, and wall",
+
+  "vanilla_expansion.midnightconfig.enableAddStoneWall": "Stone",
+  "vanilla_expansion.midnightconfig.enableAddStoneWall.label.tooltip": "Adds wall",
 
   "vanilla_expansion.midnightconfig.category.recipes": "Recipes",
   "vanilla_expansion.midnightconfig.enableWoodStonecutterRecipe": "Stonecutter Recipes for Vanilla Wooden Block Sets",
   "vanilla_expansion.midnightconfig.enableWoodStonecutterRecipe.label.tooltip": "Adds stonecutter recipes for Wooden Stairs and Slabs",
 
+  "vanilla_expansion.midnightconfig.enableMossCarpetToBlockRecipe": "Recipes for Moss Carpet to Moss Block",
+  "vanilla_expansion.midnightconfig.enableMossCarpetToBlockRecipe.label.tooltip": "Adds recipes to turn Moss and Pale Moss Carpet back to its respective block",
 
   "vanilla_expansion.midnightconfig.title":"Vanilla Expansion"
 }

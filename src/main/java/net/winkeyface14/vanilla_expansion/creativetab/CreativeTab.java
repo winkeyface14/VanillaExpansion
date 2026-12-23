@@ -326,6 +326,46 @@ public class CreativeTab {
                         STRIPPED_WARPED_HYPHAE_FENCE
                 );
 
+                addIf(enableAddSnowBlockSet, output,
+                        SNOW_STAIRS,
+                        SNOW_SLAB,
+                        SNOW_WALL
+                );
+
+                addIf(enableAddSmoothBasaltBlockSet, output,
+                        SMOOTH_BASALT_STAIRS,
+                        SMOOTH_BASALT_SLAB,
+                        SMOOTH_BASALT_WALL
+                );
+
+                addIf(enableAddDirtBlockSet, output,
+                        DIRT_STAIRS,
+                        DIRT_SLAB,
+                        DIRT_WALL
+                );
+
+                addIf(enableAddCoarseDirtBlockSet, output,
+                        COARSE_DIRT_STAIRS,
+                        COARSE_DIRT_SLAB,
+                        COARSE_DIRT_WALL
+                );
+
+                addIf(enableAddRootedDirtBlockSet, output,
+                        ROOTED_DIRT_STAIRS,
+                        ROOTED_DIRT_SLAB,
+                        ROOTED_DIRT_WALL
+                );
+
+                addIf(enableAddStoneWall, output,
+                        STONE_WALL
+                );
+
+                addIf(enableAddCrackedStoneBricksBlockSet, output,
+                        CRACKED_STONE_BRICKS_STAIRS,
+                        CRACKED_STONE_BRICKS_SLAB,
+                        CRACKED_STONE_BRICKS_WALL
+                );
+
                 addIf(enableEmpoweredNetherite, output, EMPOWERED_NETHERITE_BLOCK);
                 addIf(isBlockSetEnabled(enableFiredBricks, enableFiredBricksBlockSet), output, FIRED_BRICKS, FIRED_BRICK_STAIRS, FIRED_BRICK_SLAB, FIRED_BRICK_WALL);
                 addIf(enableAddSmoothStoneBlockSet, output, SMOOTH_STONE_STAIRS, SMOOTH_STONE_WALL);

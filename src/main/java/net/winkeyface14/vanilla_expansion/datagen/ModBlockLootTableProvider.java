@@ -212,6 +212,40 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
                 STRIPPED_WARPED_HYPHAE_SLAB,
                 STRIPPED_WARPED_HYPHAE_FENCE
         );
+
+        // Snow Block Set
+        dropSelves(
+                SNOW_STAIRS,
+                SNOW_SLAB,
+                SNOW_WALL);
+
+        // Smooth Basalt Block Set
+        dropSelves(
+                SMOOTH_BASALT_STAIRS,
+                SMOOTH_BASALT_SLAB,
+                SMOOTH_BASALT_WALL);
+
+        // Dirt Blocks Set
+        dropSelves(
+                DIRT_STAIRS,
+                DIRT_SLAB,
+                DIRT_WALL,
+                COARSE_DIRT_STAIRS,
+                COARSE_DIRT_SLAB,
+                COARSE_DIRT_WALL,
+                ROOTED_DIRT_STAIRS,
+                ROOTED_DIRT_SLAB,
+                ROOTED_DIRT_WALL
+        );
+
+        dropSelves(STONE_WALL);
+
+        //Cracked Stone Bricks
+        dropSelves(
+                CRACKED_STONE_BRICKS_STAIRS,
+                CRACKED_STONE_BRICKS_SLAB,
+                CRACKED_STONE_BRICKS_WALL
+        );
     }
 
     private void dropSelves(Block... blocks) {
